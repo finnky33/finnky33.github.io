@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Tesla OAuth Callback</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:600px;margin:4rem auto;padding:1rem;">
+<h1>Tesla Authorization Code</h1>
+<p>Copy this code and send it to your assistant:</p>
+<pre id="code" style="background:#f3f4f6;padding:1rem;border-radius:8px;overflow-x:auto;font-size:14px;">Waiting for code...</pre>
+<script>
+const params = new URLSearchParams(window.location.search);
+const code = params.get("code");
+const err = params.get("error");
+document.getElementById("code").textContent = code ? code : (err ? "Error: " + err : "No code in URL");
+</script>
+</body>
+</html>
